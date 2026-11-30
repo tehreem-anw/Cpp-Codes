@@ -1,3 +1,6 @@
+// You are given an array of $N$ item prices (or weights) and a target budget $T$. Find and print all combinations (subsets) of items 
+// whose sum equals $T$.How it works: At every index i, you have two choices: include arr[i] in your current selection, 
+// or exclude it and move to i + 1.
 #include <iostream>
 using namespace std;
 
