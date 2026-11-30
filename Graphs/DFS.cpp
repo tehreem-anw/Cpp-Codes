@@ -4,8 +4,6 @@ using namespace std;
 const int V = 5;
 int adj[V][V];
 bool visited[V];
-int queue[V];
-int front = 0, rear = 0;
 
 void addEdge(int u, int v){
     adj[u][v] = 1;
@@ -30,7 +28,7 @@ int main() {
     addEdge(2, 4);
     addEdge(3, 5);
     addEdge(4, 5);
-    cout << "BFS starting from 0: ";
+    cout << "DFS starting from 0: ";
     DFS(0);
     cout << endl;
     return 0;
