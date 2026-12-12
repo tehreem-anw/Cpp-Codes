@@ -229,14 +229,14 @@ void heapifyForSort(int arr[], int n, int i) {
 }
 
 void heapSort(int arr[], int n) {
-    // Step 1: Build max heap from unsorted array[cite: 8]
+    // Step 1: Build max heap from unsorted array
     for (int i = n / 2 - 1; i >= 0; i--) {
         heapifyForSort(arr, n, i);
     }
-    // Step 2: Extract elements one by one from the heap[cite: 8]
+    // Step 2: Extract elements one by one from the heap
     for (int i = n - 1; i > 0; i--) {
-        swap(arr[0], arr[i]); // Move max root to the end[cite: 8]
-        heapifyForSort(arr, i, 0); // Restore heap on reduced array[cite: 8]
+        swap(arr[0], arr[i]); // Move max root to the end
+        heapifyForSort(arr, i, 0); // Restore heap on reduced array
     }
 }
 
