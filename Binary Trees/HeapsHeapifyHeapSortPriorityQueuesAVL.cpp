@@ -11,9 +11,9 @@ using namespace std;
 
 class NodeLinkedList {
 public:
-    int value;           // The value of the element[cite: 4]
-    int priority;        // The priority of the element[cite: 4]
-    NodeLinkedList* next;// Pointer to the next node in the queue[cite: 4]
+    int value;           // The value of the element
+    int priority;        // The priority of the element
+    NodeLinkedList* next;// Pointer to the next node in the queue
 
     NodeLinkedList(int val, int pri) {
         value = val;
@@ -24,7 +24,7 @@ public:
 
 class PriorityQueueLinkedList {
 private:
-    NodeLinkedList* front; // The front of the queue[cite: 4]
+    NodeLinkedList* front; // The front of the queue
 
 public:
     PriorityQueueLinkedList() {
@@ -40,16 +40,16 @@ public:
         }
     }
 
-    // Insert a new element in its correct sorted position based on priority[cite: 4]
+    // Insert a new element in its correct sorted position based on priority
     void insert(int val, int pri) {
         NodeLinkedList* newNode = new NodeLinkedList(val, pri);
 
-        // If queue is empty or new node has higher priority than the front[cite: 4]
+        // If queue is empty or new node has higher priority than the front
         if (!front || pri > front->priority) {
             newNode->next = front;
             front = newNode;
         } else {
-            // Traverse to find the correct sorted position[cite: 4, 5]
+            // Traverse to find the correct sorted position
             NodeLinkedList* current = front;
             while (current->next && current->next->priority >= pri) {
                 current = current->next;
@@ -59,7 +59,7 @@ public:
         }
     }
 
-    // Remove the element with the highest priority (the front)[cite: 5]
+    // Remove the element with the highest priority (the front)
     void remove() {
         if (!front) {
             cout << "Queue is empty!" << endl;
@@ -70,7 +70,7 @@ public:
         delete temp;
     }
 
-    // Look at the highest priority element without removing it[cite: 4, 5]
+    // Look at the highest priority element without removing it
     int peek() {
         if (!front) {
             cout << "Queue is empty!" << endl;
@@ -79,7 +79,7 @@ public:
         return front->value;
     }
 
-    // Print the entire queue from front to back[cite: 5]
+    // Print the entire queue from front to back
     void printQueue() {
         if (!front) {
             cout << "Queue is empty!" << endl;
