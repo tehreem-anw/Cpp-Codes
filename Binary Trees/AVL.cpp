@@ -1,1 +1,1 @@
-
+Inserting, Searching, Rotating, Deleting
