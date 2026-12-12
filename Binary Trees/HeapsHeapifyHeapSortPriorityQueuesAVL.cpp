@@ -103,16 +103,16 @@ public:
 
 class MaxHeap {
 private:
-    int* arr;       // Dynamic raw array to store heap elements[cite: 7]
-    int capacity;   // Maximum capacity of the heap[cite: 7]
-    int size;       // Current number of elements[cite: 7]
+    int* arr;       // Dynamic raw array to store heap elements
+    int capacity;   // Maximum capacity of the heap
+    int size;       // Current number of elements
 
-    // Helper index formulas for a complete binary tree stored in an array[cite: 6]
+    // Helper index formulas for a complete binary tree stored in an array
     int parent(int i) { return (i - 1) / 2; }
     int leftChild(int i) { return (2 * i) + 1; }
     int rightChild(int i) { return (2 * i) + 2; }
 
-    // Heapify-Up (Percolate-Up): Used during insertion to restore heap property[cite: 7, 8]
+    // Heapify-Up (Percolate-Up): Used during insertion to restore heap property
     void heapifyUp(int i) {
         while (i > 0 && arr[parent(i)] < arr[i]) {
             swap(arr[parent(i)], arr[i]);
@@ -120,19 +120,19 @@ private:
         }
     }
 
-    // Heapify-Down (Percolate-Down): Used during deletion/buildHeap to sink nodes down[cite: 8]
+    // Heapify-Down (Percolate-Down): Used during deletion/buildHeap to sink nodes down
     void heapifyDown(int i) {
         while (true) {
             int largest = i;
             int l = leftChild(i);
             int r = rightChild(i);
 
-            // Check if left child is greater than current largest[cite: 8]
+            // Check if left child is greater than current largest
             if (l < size && arr[l] > arr[largest]) largest = l;
-            // Check if right child is greater than current largest[cite: 8]
+            // Check if right child is greater than current largest
             if (r < size && arr[r] > arr[largest]) largest = r;
 
-            // If root is largest, heap property is satisfied; otherwise swap and continue[cite: 8]
+            // If root is largest, heap property is satisfied; otherwise swap and continue
             if (largest == i) break;
             swap(arr[i], arr[largest]);
             i = largest;
@@ -153,18 +153,18 @@ public:
     bool isEmpty() { return size == 0; }
     bool isFull() { return size == capacity; }
 
-    // Insert an element into the heap[cite: 8]
+    // Insert an element into the heap
     void insert(int value) {
         if (isFull()) {
             cout << "Heap is full!" << endl;
             return;
         }
-        arr[size] = value; // Place at the end of the complete binary tree[cite: 8]
+        arr[size] = value; // Place at the end of the complete binary tree
         size++;
-        heapifyUp(size - 1); // Fix heap property moving up[cite: 8]
+        heapifyUp(size - 1); // Fix heap property moving up
     }
 
-    // Return the max element (root)[cite: 8]
+    // Return the max element (root)
     int peek() {
         if (isEmpty()) {
             cout << "Heap is empty!" << endl;
@@ -173,20 +173,20 @@ public:
         return arr[0];
     }
 
-    // Remove the maximum element (root) and reorganize the heap[cite: 7, 8]
+    // Remove the maximum element (root) and reorganize the heap
     int deleteMax() {
         if (isEmpty()) {
             cout << "Heap is empty!" << endl;
             return -1;
         }
         int top = arr[0];
-        arr[0] = arr[size - 1]; // Move last element to root[cite: 8]
+        arr[0] = arr[size - 1]; // Move last element to root
         size--;
-        heapifyDown(0);         // Fix heap property moving down[cite: 8]
+        heapifyDown(0);         // Fix heap property moving down
         return top;
     }
 
-    // Build a heap from an arbitrary array in O(n) time[cite: 8, 18]
+    // Build a heap from an arbitrary array in O(n) time
     void buildHeap(int a[], int n) {
         if (n > capacity) {
             cout << "Array too large!" << endl;
@@ -194,7 +194,7 @@ public:
         }
         for (int i = 0; i < n; i++) arr[i] = a[i];
         size = n;
-        // Start from the first non-leaf node (n/2 - 1) and heapify down[cite: 6, 8]
+        // Start from the first non-leaf node (n/2 - 1) and heapify down
         for (int i = n / 2 - 1; i >= 0; i--) {
             heapifyDown(i);
         }
