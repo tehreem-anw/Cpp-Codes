@@ -1,7 +1,7 @@
 #include<iostream>
 using namespace std;
 
-const int V = 5;
+const int V = 6;
 int graph[V][V];
 int INF = 9999;
 
