@@ -1,67 +1,75 @@
-#include<iostream>
-#include<climits>
+#include <iostream>
 using namespace std;
 
-const int MAXN = 100;
-int INF = INT_MAX;
+const int V = 5;
+const int INF = 999999;
+int graph[V][V];
 
-int graph[MAXN][MAXN];
-int dist[MAXN];
-bool visited[MAXN];
-
-int getMinIndex(int n){
-    int minDist = INF;
-    int minIndex = -1;
-    for(int i = 0; i < n; i++){
-        if(!visited[i] && dist[i] < minDist){
-            minDist = dist[i];
-            minIndex = i;
-        }
-    }
-    return minIndex;
+void addEdge(int u, int v, int w) {
+    graph[u][v] = w;
+    // graph[v][u] = w; // Uncomment this line if the graph is undirected!
 }
 
-void dijkstras(int n, int start){
-    for(int i = 0; i < n; i++){
+void printPath(int parent[], int j) {
+    if (parent[j] == -1) {
+        cout << j;
+        return;
+    }
+    printPath(parent, parent[j]);
+    cout << " -> " << j;
+}
+
+void dijkstra(int src) {
+    int dist[V];
+    int parent[V];
+    bool visited[V];
+
+    for (int i = 0; i < V; i++) {
         dist[i] = INF;
+        parent[i] = -1;
         visited[i] = false;
     }
-    dist[start] = 0;
+    dist[src] = 0;
 
-    for(int count = 0; count < n - 1; count++){
-        int u = getMinIndex(n);
-        if(u == -1) break;
-
-        visited[u] = true;
-        for(int v = 0; v < n; v++){
-            if(!visited[v] && graph[u][v] != 0 && dist[u] + graph[u][v] < dist[v]){
-                dist[v] = dist[u] + graph[u][v];
+    for (int count = 0; count < V - 1; count++) {
+        // 1. Pick the unvisited vertex with the minimum distance
+        int u = -1;
+        for (int v = 0; v < V; v++) {
+            if (!visited[v] && (u == -1 || dist[v] < dist[u])) {
+                u = v;
             }
         }
+
+        if (u == -1 || dist[u] == INF) break; // Remaining nodes are unreachable
+        visited[u] = true;
+
+        // 2. Relax all neighbors of u
+        for (int v = 0; v < V; v++) {
+            if (!visited[v] && graph[u][v] != 0 && dist[u] + graph[u][v] < dist[v]) {
+                dist[v] = dist[u] + graph[u][v];
+                parent[v] = u;
+            }
+        }
+    }
+
+    // Print results
+    cout << "Vertex\tDistance\tPath\n";
+    for (int i = 0; i < V; i++) {
+        cout << src << " -> " << i << "\t" << dist[i] << "\t\t";
+        printPath(parent, i);
+        cout << endl;
     }
 }
 
 int main() {
-    int n = 5; // Number of vertices (0 to 4)
-    
-    // Initialize matrix with 0 (no edge)
-    for (int i = 0; i < n; i++)
-        for (int j = 0; j < n; j++)
-            graph[i][j] = 0;
+    addEdge(0, 1, 10);
+    addEdge(0, 4, 5);
+    addEdge(1, 2, 1);
+    addEdge(4, 1, 3);
+    addEdge(4, 2, 9);
+    addEdge(4, 3, 2);
+    addEdge(3, 2, 4);
 
-    // Add edges: graph[u][v] = weight
-    graph[0][1] = 10;
-    graph[0][4] = 5;
-    graph[1][2] = 1;
-    graph[4][1] = 3;
-    graph[4][2] = 9;
-    graph[4][3] = 2;
-    graph[3][2] = 4;
-
-    dijkstras(n, 0);
-
-    for (int i = 0; i < n; i++) {
-        cout << "Distance to " << i << ": " << dist[i] << "\n";
-    }
+    dijkstra(0);
     return 0;
 }
