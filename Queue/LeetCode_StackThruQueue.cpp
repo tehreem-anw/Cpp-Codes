@@ -74,8 +74,8 @@ class Stack{
             cout << "Stack Overflow!" << endl;
             return;
         }
-        q.enqueue(val);
         int existingElements = q.size();
+        q.enqueue(val);
         for(int i = 0; i < existingElements; i++){
             int frontVal = q.dequeue();
             q.enqueue(frontVal);
