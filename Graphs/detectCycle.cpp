@@ -4,8 +4,6 @@ using namespace std;
 const int V = 6;
 int adj[V][V];
 bool visited[V];
-int queue[V];
-int front = 0, rear = 0;
 
 void addEdge(int u, int v){
     adj[u][v] = 1;
