@@ -33,7 +33,7 @@ int main() {
     }
     cout << endl;
 
-    // Perform Merge Sort on the entire range [0, n - 1]
+    // Perform Quick Sort on the entire range [0, n - 1]
     quickSort(arr, 0, n - 1);
 
     cout << "Sorted array:   ";
